@@ -42,3 +42,6 @@ Read changelog.md, git status -sb baseline eefa38. Confirmed both CLI targets wi
 
 ## 2026-12-15T21:34:48+00:00 Codex · Local verification
 Copied original frames to work/mobile.html.bak-20261215 and work/index.html.bak-20261215. Edited outputs/mobile.html and regenerated work/afroshopde/index.html with shop.html iframe. First sed test generation failed on delimiter |, replaced with @. node work/phone.cjs, node work/test.cjs, git diff --check and node work/short-test.cjs passed. Inspected 390x844 screenshot. Deploy separately and retest.
+
+## 2026-12-15T21:35:24+00:00 Codex · Both public previews verified
+Ran vercel deploy --prod --yes --non-interactive --scope aiwithenoch-1376s-projects from work/afroshopde then outputs. curl -fsS and cmp matched live phone frame on both and the original storefront root. node work/short-test.cjs against each public URL passed frame fit and demo checkout. No rollback. Wider screens retain black space around the phone. Browser controls remain device-dependent.
