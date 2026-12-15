@@ -108,3 +108,18 @@ h1{font-size:7vw}.copy{padding-inline:13px}.copy p{font-size:13px}
 .install button:last-child{background:transparent;border:0;font:22px Arial;padding:0;width:28px}
 .install-again{margin:14px auto 0}
 @media(max-width:360px){.install .wrap{gap:4px}.install strong{font-size:12px}.install button{padding:0 9px}}
+.languages{position:relative;display:flex;align-items:center;color:var(--g)}
+.languages select{margin:0;width:115px;padding:7px 23px 7px 30px;border-radius:22px;appearance:none;cursor:pointer;font-size:14px;font-weight:650;border-color:var(--line)}
+.languages svg{pointer-events:none;position:absolute;width:16px;left:9px}
+.languages svg:last-child{left:auto;right:7px;width:14px}
+@media(max-width:920px){header .green span{display:none}}
+@media(max-width:760px){
+ header .area{width:calc(100% - 126px);margin:0 auto 0 0}
+ .languages{order:6}
+ .languages select{height:30px;font-size:13px;padding-block:3px}
+}
+@media(max-width:370px){
+ header .area{font-size:12px;gap:2px;width:calc(100% - 110px)}
+ .languages select{width:101px;font-size:12px;padding-left:25px;padding-right:17px}
+ .languages svg{left:6px;width:14px}
+}

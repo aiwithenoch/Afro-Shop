@@ -1,5 +1,5 @@
-const version = 'afroshop-shell-v1'
-const files = ['/', '/index.html','/style.css','/app.js','/install.js','/icons.svg','/dm.woff2','/market.webp',
+const version = 'afroshop-shell-v2'
+const files = ['/', '/index.html','/style.css','/app.js','/language.js','/install.js','/icons.svg','/dm.woff2','/market.webp',
   '/icon-180.png','/icon-192.png','/icon-512.png',...Array.from({length:6},(_,n)=>'/'+n+'.webp')]
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version)
