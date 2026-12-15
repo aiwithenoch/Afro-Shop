@@ -1,0 +1,2 @@
+const fs=require('fs')
+fs.writeFileSync('outputs/icons.svg','<svg xmlns="http://www.w3.org/2000/svg">'+ 'map-pin chevron-down shopping-basket user-round heart search arrow-right sliders-horizontal arrow-up-down star bike clock grid-2x2 x plus minus shopping-bag check trash-2 arrow-left store package'.split(' ').map(n=>'<symbol viewBox="0 0 24 24" id="'+n+'">'+fs.readFileSync('work/node_modules/lucide-static/icons/'+n+'.svg','utf8').split(/<svg[^>]*>/)[1].split('</svg>')[0]+'</symbol>').join('')+'</svg>')

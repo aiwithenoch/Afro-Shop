@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffefa">
+<title>Afroshop – Afrikanische Shops in deiner Nähe</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<header><div class="wrap flex">
+<a class="logo" href="./"><svg width="43" height="44" viewBox="0 0 46 46" aria-hidden="true"><path fill="#10563c" d="M6 17Q6 14 10 14H36Q40 14 40 17L43 37Q44 44 36 44H10Q2 44 3 37Z"/><path d="M14 18C14 -1 32 -1 32 18" stroke="#10563c" stroke-width="4" fill="none"/><circle cx="23" cy="27" r="6" fill="#ffb52e"/><path stroke="white" stroke-width="2.5" fill="none" d="M4 28L14 36L23 29L32 36L42 28"/></svg>Afroshop</a>
+<button data-do="area" class="area flex"><i data-i="map-pin"></i><span id="where"></span><i data-i="chevron-down"></i></button>
+<button data-do="saved" class="round" id="saved" aria-label="Favoriten"><i data-i="heart"></i></button>
+<button data-do="cart" class="green flex"><i data-i="shopping-basket"></i><span>Warenkorb</span><b id="count">0</b></button>
+<button data-do="profile" class="round" aria-label="Mein Konto"><i data-i="user-round"></i></button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="sun"></div>
+<svg class="pattern" width="300" height="420" viewBox="0 0 300 420" fill="none" stroke="#d39320" stroke-width="4"><defs><pattern id="textile" width="88" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0L44 48L0 96M44 0L88 48L44 96M22 0L66 48L22 96M0 25L20 48L0 71M66 0L88 24M66 96L88 72"/></pattern></defs><path fill="url(#textile)" stroke="none" d="M0 0H300V420H0z"/></svg>
+<img class="basket" src="market.webp" alt="" fetchpriority="high">
+<svg class="rays" viewBox="0 0 80 80" stroke="#e67820" fill="none" stroke-linecap="round" stroke-width="7"><path d="M13 22L38 46M50 6L57 35M4 61L29 64"/></svg>
+<div class="copy"><h1>Afrikas Vielfalt.<br>Direkt zu dir<span>.</span></h1>
+<p>Entdecke afrikanische Shops in deiner Nähe.</p>
+<form id="search" class="flex"><i data-i="search"></i><input type="search" id="q" placeholder="Shops oder Produkte suchen" aria-label="Shops oder Produkte suchen"><button class="round" aria-label="Suchen"><i data-i="arrow-right"></i></button></form></div>
+</section>
+<nav id="cats"></nav>
+<section id="results">
+<div class="flex bar"><h2 id="title">Shops in deiner Nähe</h2><div class="tools flex"><button data-do="filters"><i data-i="sliders-horizontal"></i>Filter</button><button data-do="sort"><i data-i="arrow-up-down"></i><span id="sorting">Sortieren</span><i data-i="chevron-down"></i></button></div></div>
+<div id="grid"></div>
+</section>
+<footer>Afroshop · Berlin · Demo mit Beispielshops und Testbestellungen</footer>
+</main>
+<dialog></dialog>
+</html>
