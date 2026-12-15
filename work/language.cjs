@@ -7,7 +7,7 @@ try{
  p.on('pageerror',e=>errors.push(e.message))
  p.setDefaultTimeout(12000)
  await p.goto(process.argv[2]||'http://127.0.0.1:4173/mobile.html')
- const f=p.frameLocator('iframe'),loc=s=>f.locator(s).first(),click=s=>loc(s).click()
+ const f=p,loc=s=>f.locator(s).first(),click=s=>loc(s).click()
  const wait=lang=>loc('html[lang='+lang+'] article').waitFor()
  await wait('de')
  await p.waitForFunction(()=>navigator.serviceWorker.controller)

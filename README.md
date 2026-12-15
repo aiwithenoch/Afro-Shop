@@ -1,15 +1,15 @@
 # Afro Shop
 
-A German-language demo for exploring African shops in Berlin. The storefront uses sample inventory and saves the basket, favorites and demo orders in browser storage. No payments or orders are sent.
+A German and English demo for exploring African shops in Berlin. The storefront uses sample inventory and saves the basket, favorites and demo orders in browser storage. No payments or orders are sent.
 
 ## Preview
 
 From the repository root, run `python3 -m http.server 4173 --bind 127.0.0.1 --directory outputs`.
 
-- [Phone simulator](http://127.0.0.1:4173/mobile.html)
+- [Mobile storefront](http://127.0.0.1:4173/mobile.html)
 - [Responsive storefront](http://127.0.0.1:4173/)
 
-The app needs no build step. All runtime assets are in `outputs/`.
+The app needs no build step. Keep mobile.html identical to index.html for existing links. All runtime assets are in `outputs/`.
 
 ## Browser tests
 
@@ -26,4 +26,4 @@ node work/phone.cjs
 
 Visit https://afroshopde.vercel.app/ and tap **Installieren**. The installed app opens the storefront directly. The demo catalog is available offline after the first successful service worker install.
 
-Run `node work/pwa.cjs` with the local server running. This checks Chromium installability, offline loading and a simulated standalone launch. Increment the cache version in outputs/sw.js for new releases with changed assets. For the short domain, stage the phone frame as the root via `sh work/stage-short.sh` before deploying work/afroshopde.
+Run `node work/pwa.cjs` with the local server running. This checks Chromium installability, offline loading and a simulated standalone launch. Increment the cache version in outputs/sw.js for new releases with changed assets. For the short domain, stage the responsive storefront via `sh work/stage-short.sh` before deploying work/afroshopde.

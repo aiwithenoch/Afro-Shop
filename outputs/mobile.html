@@ -2,50 +2,39 @@
 <html lang="de">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#fffefa">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" href="/icon-192.png">
 <script src="/language.js"></script>
 <script src="/install.js"></script>
-<title>Afroshop · Smartphone-Vorschau</title>
-<style>
-*{box-sizing:border-box}
-html,body{height:100dvh;margin:0;background:#000;overflow:hidden}
-.phone{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--size,1));width:418px;height:var(--height,872px);padding:14px;border-radius:65px;background:linear-gradient(125deg,#848681,#d6d6cf 14%,#535652 30%,#b1b1ac 58%,#51544f 79%,#cdcec8);box-shadow:inset 0 0 0 1px #343632,inset 0 0 0 3px #ffffff56}
-.phone:before{content:"";position:absolute;inset:4px;background:#0a0a0a;border-radius:61px;box-shadow:0 0 0 1px #333}
-.key{position:absolute;width:4px;left:-3px;top:166px;height:34px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#414440,#bcbdb5,#575854)}
-.key:nth-child(2){top:230px;height:63px;box-shadow:0 79px #666863}
-.key:nth-child(3){left:auto;right:-3px;top:264px;height:100px;transform:rotate(180deg)}
-.screen{position:relative;border-radius:51px;overflow:hidden;height:100%;background:white;isolation:isolate}
-.status{display:flex;height:53px;align-items:center;justify-content:space-between;padding:0 32px 0 49px;font:700 16px -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.4px;color:#111}
-.island{position:absolute;left:50%;top:11px;transform:translateX(-50%);border-radius:26px;width:116px;height:33px;background:#050505}
-.island:after{content:"";position:absolute;right:12px;top:10px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 60% 35%,#273445,#090a13 45%,#141414 66%)}
-iframe{display:block;width:100%;height:calc(100% - 78px);border:none}
-.home{height:25px;display:grid;place-items:center;background:#fffefa}
-.home:after{content:"";width:135px;height:5px;border-radius:10px;background:#111}
-</style>
-<div class="phone">
-<div class="key"></div><div class="key"></div><div class="key"></div>
-<div class="screen">
-<div class="status" aria-hidden="true"><span>9:41</span><div class="island"></div>
-<svg width="78" height="16" viewBox="0 0 78 16" fill="currentColor">
-<rect x="0" y="10" width="3.5" height="4" rx="1"/><rect x="5" y="7" width="3.5" height="7" rx="1"/><rect x="10" y="4" width="3.5" height="10" rx="1"/><rect x="15" y="1" width="3.5" height="13" rx="1"/>
-<path d="M24 5Q33 -3 42 5L40 7Q33 1 26 7ZM27 8Q33 3 39 8L37 10Q33 7 29 10ZM30 11Q33 8.5 36 11L33 14.5Z"/>
-<rect x="48" y="1.7" width="25" height="12.6" rx="4" stroke="#888" fill="none"/><rect x="50" y="3.6" width="21" height="8.8" rx="2.3"/><path fill="#888" d="M74.5 5.5Q78 8 74.5 10.5Z"/>
-</svg></div>
-<iframe src="./index.html" title="Afroshop" onload="const s=this.contentDocument.createElement('style');s.textContent='html,dialog{scrollbar-width:none}::-webkit-scrollbar{display:none}';this.contentDocument.head.append(s)"></iframe>
-<div class="home"></div>
-</div></div>
-<script>
-function fit(){
- const style=document.documentElement.style
- const width=innerWidth-10, height=innerHeight-6
- const frameHeight=innerWidth<=540 && height>width ? Math.max(630,Math.min(1050,418*height/width)) : 872
- style.setProperty('--height',frameHeight+'px')
- style.setProperty('--size',Math.min(width/418,height/frameHeight))
-}
-fit()
-addEventListener('resize',fit)
-</script>
+<title>Afroshop – Afrikanische Shops in deiner Nähe</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<header><div class="wrap flex">
+<a class="logo" href="./"><svg width="43" height="44" viewBox="0 0 46 46" aria-hidden="true"><path fill="#10563c" d="M6 17Q6 14 10 14H36Q40 14 40 17L43 37Q44 44 36 44H10Q2 44 3 37Z"/><path d="M14 18C14 -1 32 -1 32 18" stroke="#10563c" stroke-width="4" fill="none"/><circle cx="23" cy="27" r="6" fill="#ffb52e"/><path stroke="white" stroke-width="2.5" fill="none" d="M4 28L14 36L23 29L32 36L42 28"/></svg>Afroshop</a>
+<button data-do="area" class="area flex"><i data-i="map-pin"></i><span id="where"></span><i data-i="chevron-down"></i></button>
+<div class="languages"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><select id="language" aria-label="Sprache"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select><i data-i="chevron-down"></i></div>
+<button data-do="saved" class="round" id="saved" aria-label="Favoriten"><i data-i="heart"></i></button>
+<button data-do="cart" class="green flex"><i data-i="shopping-basket"></i><span>Warenkorb</span><b id="count">0</b></button>
+<button data-do="profile" class="round" aria-label="Mein Konto"><i data-i="user-round"></i></button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="sun"></div>
+<svg class="pattern" width="300" height="420" viewBox="0 0 300 420" fill="none" stroke="#d39320" stroke-width="4"><defs><pattern id="textile" width="88" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0L44 48L0 96M44 0L88 48L44 96M22 0L66 48L22 96M0 25L20 48L0 71M66 0L88 24M66 96L88 72"/></pattern></defs><path fill="url(#textile)" stroke="none" d="M0 0H300V420H0z"/></svg>
+<img class="basket" src="market.webp" alt="" fetchpriority="high">
+<svg class="rays" viewBox="0 0 80 80" stroke="#e67820" fill="none" stroke-linecap="round" stroke-width="7"><path d="M13 22L38 46M50 6L57 35M4 61L29 64"/></svg>
+<div class="copy"><h1>Afrikas Vielfalt.<br>Direkt zu dir<span>.</span></h1>
+<p>Entdecke afrikanische Shops in deiner Nähe.</p>
+<form id="search" class="flex"><i data-i="search"></i><input type="search" id="q" placeholder="Shops oder Produkte suchen" aria-label="Shops oder Produkte suchen"><button class="round" aria-label="Suchen"><i data-i="arrow-right"></i></button></form></div>
+</section>
+<nav id="cats"></nav>
+<section id="results">
+<div class="flex bar"><h2 id="title">Shops in deiner Nähe</h2><div class="tools flex"><button data-do="filters"><i data-i="sliders-horizontal"></i>Filter</button><button data-do="sort"><i data-i="arrow-up-down"></i><span id="sorting">Sortieren</span><i data-i="chevron-down"></i></button></div></div>
+<div id="grid"></div>
+</section>
+<footer>Afroshop · Berlin · Demo mit Beispielshops und Testbestellungen</footer>
+</main>
+<dialog></dialog>
 </html>

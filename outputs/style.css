@@ -123,3 +123,12 @@ h1{font-size:7vw}.copy{padding-inline:13px}.copy p{font-size:13px}
  .languages select{width:101px;font-size:12px;padding-left:25px;padding-right:17px}
  .languages svg{left:6px;width:14px}
 }
+@media(max-width:760px){
+  header .round,header .green,.tools button,.photo button{height:40px}
+  header .round,.tools button,.photo button{width:40px}
+  .languages select,header .area{height:36px}
+  .row button,.row .round{width:40px;height:40px}
+  #search input:focus,#order input,#mode{font-size:16px}
+  dialog{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  footer{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+}

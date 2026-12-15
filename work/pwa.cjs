@@ -9,7 +9,7 @@ try {
  page.setDefaultTimeout(15000)
  const base=process.argv[2]||'http://127.0.0.1:4173/mobile.html'
  await page.goto(base)
- const shop=page.frameLocator('iframe')
+ const shop=page
  await shop.locator('.install .green').waitFor()
  await page.screenshot({path:'work/install.png'})
  const cdp=await ctx.newCDPSession(page)
@@ -33,6 +33,6 @@ try {
  assert(!await page.locator('.install').count())
  assert(await page.locator('.basket').evaluate(el=>el.naturalWidth>0))
  assert.deepEqual(errors,[])
- console.log(base,'offline frame, standalone and install banner passed')
+ console.log(base,'offline storefront, standalone and install banner passed')
 }finally{await b.close()}
 })()

@@ -63,3 +63,9 @@ Confirmed both Vercel identities via vercel project inspect --non-interactive. c
 
 ## 2026-12-15T21:47:03+00:00 Codex · Language release handoff
 VERCEL_TELEMETRY_DISABLED=1 vercel deploy --prod --yes --non-interactive --scope aiwithenoch-1376s-projects from work/afroshopde then outputs. Releases afroshopde-fszn150d2 and afro-shop-mobile-preview-on5hhz686. Verified HTML via curl and cmp. node work/language.cjs and node work/pwa.cjs against https://afroshopde.vercel.app/ and https://afro-shop-mobile-preview.vercel.app/mobile.html each passed German default, English search, basket, test checkout, installability, offline persistence and return to German. No rollback. Preference stored separately per browser and domain. No physical device testing.
+
+## 2026-12-15T21:47:24+00:00 Codex · Remove simulated phone
+Read changelog.md. git status clean 2fd3302. User wants responsive storefront without frame. Preserve both URLs, German/English and PWA launch paths. Backups under work/unframed-backup and previous deployments afroshopde-fszn150d2 and afro-shop-mobile-preview-on5hhz686.
+
+## 2026-12-15T21:48:32+00:00 Codex · Responsive storefront
+Baseline curl and cmp matched both live previews. Vercel project inspect confirmed both projects, CLI lingered after result. Baseline node work/test.cjs, phone.cjs, pwa.cjs and language.cjs passed. Copied outputs/index.html to outputs/mobile.html to preserve the shared path, changed work/stage-short.sh to use the storefront at root, increased mobile touch targets and safe padding in outputs/style.css, advanced outputs/sw.js to v3. Updated README.md and phone, language and pwa tests to assert direct storefront and offline checkout. sh work/stage-short.sh, git diff --check, node --check outputs/sw.js and all four local tests passed including node work/phone.cjs http://127.0.0.1:4174/. Inspected 320 and 390 screenshots.
