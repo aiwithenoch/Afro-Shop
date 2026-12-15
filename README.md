@@ -21,3 +21,9 @@ work/node_modules/.bin/playwright install chromium --only-shell
 node work/test.cjs
 node work/phone.cjs
 ```
+
+## Installable preview
+
+Visit https://afroshopde.vercel.app/ and tap **Installieren**. The installed app opens the storefront directly. The demo catalog is available offline after the first successful service worker install.
+
+Run `node work/pwa.cjs` with the local server running. This checks Chromium installability, offline loading and a simulated standalone launch. Increment the cache version in outputs/sw.js for new releases with changed assets. For the short domain, stage the phone frame as the root via `sh work/stage-short.sh` before deploying work/afroshopde.

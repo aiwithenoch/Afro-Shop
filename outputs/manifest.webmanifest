@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Afroshop",
+  "short_name": "Afroshop",
+  "lang": "de",
+  "description": "Afrikanische Shops in Berlin entdecken und Testbestellungen ausprobieren.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffefa",
+  "theme_color": "#10563c",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

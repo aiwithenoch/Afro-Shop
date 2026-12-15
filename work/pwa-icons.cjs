@@ -1,0 +1,3 @@
+const sharp=require('sharp')
+const svg=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64"><rect width="64" height="64" fill="#10563c"/><g transform="translate(9 8)"><path fill="#fff9e7" d="M6 17Q6 14 10 14H36Q40 14 40 17L43 37Q44 44 36 44H10Q2 44 3 37Z"/><path d="M14 18C14 -1 32 -1 32 18" stroke="#fff9e7" stroke-width="4" fill="none"/><circle cx="23" cy="27" r="7" fill="#ffb52e"/><path stroke="#10563c" stroke-width="3" fill="none" d="M3 27L14 36L23 29L32 36L43 27"/></g></svg>`)
+for(const n of [180,192,512])sharp(svg).resize(n).png().toFile('outputs/icon-'+n+'.png')

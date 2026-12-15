@@ -45,3 +45,9 @@ Copied original frames to work/mobile.html.bak-20261215 and work/index.html.bak-
 
 ## 2026-12-15T21:35:24+00:00 Codex · Both public previews verified
 Ran vercel deploy --prod --yes --non-interactive --scope aiwithenoch-1376s-projects from work/afroshopde then outputs. curl -fsS and cmp matched live phone frame on both and the original storefront root. node work/short-test.cjs against each public URL passed frame fit and demo checkout. No rollback. Wider screens retain black space around the phone. Browser controls remain device-dependent.
+
+## 2026-12-15T21:38:47+00:00 Codex · PWA and install prompt
+Read changelog and git status. Starting c890bc5 plus two prior untracked backups. Preserve original site and phone URLs, add install banner to visitors, German manual instructions, standalone shop launch, icons and an offline service worker. Verify local and deployed origins independently and retain rollback copies.
+
+## 2026-12-15T21:41:24+00:00 Codex · PWA implementation
+Confirmed vercel project inspect identities, HTTP baseline curl and cmp, node work/test.cjs and node work/phone.cjs. Backups work/backup-pwa/original and short, prior deployments afroshopde-pppihkope and afro-shop-mobile-preview-ox7iqnlo7. Vercel inspect subprocesses lingered after printing owner. Added outputs/manifest.webmanifest, install.js, sw.js, three PNG icons (node work/pwa-icons.cjs), tags in both HTML files and banner styles in style.css. Added README notes, work/stage-short.sh and work/pwa.cjs. Both ports 4173 and 4174 passed installability and offline reload. First standalone assertion failed with CDP media emulation, replaced with explicit navigator.standalone simulation. Re-ran node work/pwa.cjs and node work/pwa.cjs http://127.0.0.1:4174/ successfully. Existing checkout tests passed. Reviewed install screenshot, node --check for app scripts and git diff --check passed. No real device installation tested.

@@ -100,3 +100,11 @@ header .wrap{gap:5px}.logo{font-size:21px;gap:4px}.logo svg{width:28px}
 h1{font-size:7vw}.copy{padding-inline:13px}.copy p{font-size:13px}
 #search input{font-size:12px}#search{padding-left:10px}
 }
+.install{background:#eaf4e8;color:var(--g)}
+.install .wrap{padding:9px 0;gap:8px}
+.install img{border-radius:9px}
+.install strong{margin-right:auto;font-size:14px;letter-spacing:-.3px}
+.install button{height:34px;font-size:13px;padding:0 13px}
+.install button:last-child{background:transparent;border:0;font:22px Arial;padding:0;width:28px}
+.install-again{margin:14px auto 0}
+@media(max-width:360px){.install .wrap{gap:4px}.install strong{font-size:12px}.install button{padding:0 9px}}
